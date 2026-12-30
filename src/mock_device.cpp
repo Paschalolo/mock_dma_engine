@@ -1,5 +1,4 @@
 
-#include <cstddef>
 #define _DEFAULT_SOURCE
 
 
@@ -12,13 +11,13 @@
 #include <sys/stat.h>
 #include <fcntl.h>
 #include <sys/mman.h>
+#include <cstddef>
 #include <cstdlib>
 #include <linux/mman.h>
 #include <atomic>
 #include <new> 
 #include <cstdio>
 #include <type_traits>
-#include <bit>
 #include <utility>
 /* Error Definitions */
 
@@ -203,7 +202,7 @@ Control_plane::~Control_plane(){
 
 void* Control_plane::acquire_write_slot(size_t sz ) noexcept{
 	auto Pay_mask = m_payload_msk ; 
-	auto Des_mask = m_payload_msk ; 
+ // 	auto Des_mask = m_payload_msk ; 
 
 	auto ctrl_pos = m_queue->m_ctrl_plane_pos.load(std::memory_order_acquire);	
 	if(ctrl_pos == m_local_data_plane_pos) /* Means queu is empty fill*/{
